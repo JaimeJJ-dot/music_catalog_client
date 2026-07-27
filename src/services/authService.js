@@ -27,10 +27,3 @@ export const loginWithOAuth = async (username, password, clientId, clientSecret)
 
     return response.data;
 };
-
-// Función síncrona para verificar si el usuario tiene una sesión activa
-export const isLoggedIn = () => {
-    // Si existe un access_token en el localStorage, devolverá true; de lo contrario, false
-    const token = localStorage.getItem('access_token');
-    return Boolean(token);
-};
