@@ -4,7 +4,7 @@ import { PersonOutlineOutlined as PersonOutlineIcon } from '@mui/icons-material'
 import { Link, useNavigate } from 'react-router-dom';
 import { getArtists, deleteArtist } from '../services/artistService';
 import { getAlbums, deleteAlbum } from '../services/albumService';
-import { isLoggedIn } from '../services/authService';
+import { isLoggedIn } from '../utils/auth';
 import ArtistCard from '../components/artists/ArtistCard';
 import AlbumCard from '../components/albums/AlbumCard';
 import LoadingSpinner from '../components/common/LoadingSpinner';
