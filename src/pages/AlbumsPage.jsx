@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Container, Typography, Box, Button } from '@mui/material';
 import { AddOutlined as AddOutlineIcon, FilterAltOffOutlined as FilterOffIcon } from '@mui/icons-material';
 import { getAlbums, deleteAlbum } from '../services/albumService';
-import { isLoggedIn } from '../services/authService';
+import { isLoggedIn } from '../utils/auth';
 import AlbumCard from '../components/albums/AlbumCard';
 import CreateAlbumModal from '../components/albums/CreateAlbumModal';
 import EditAlbumModal from '../components/albums/EditAlbumModal';

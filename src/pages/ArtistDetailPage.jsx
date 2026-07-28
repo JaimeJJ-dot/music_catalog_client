@@ -5,7 +5,7 @@ import { Container, Typography, Box, Grid, Button } from '@mui/material';
 import { ArrowBackOutlined as BackIcon, AddOutlined as AddIcon } from '@mui/icons-material';
 import { getArtistById } from '../services/artistService';
 import { getAlbums, deleteAlbum } from '../services/albumService';
-import { isLoggedIn } from '../services/authService';
+import { isLoggedIn } from '../utils/auth';
 import AlbumCard from '../components/albums/AlbumCard';
 import EditAlbumModal from '../components/albums/EditAlbumModal';
 import LoadingSpinner from '../components/common/LoadingSpinner';

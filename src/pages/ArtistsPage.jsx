@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Container, Typography, Box, Button } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import { getArtists, deleteArtist } from '../services/artistService';
-import { isLoggedIn } from '../services/authService';
+import { isLoggedIn } from '../utils/auth';
 import ArtistCard from '../components/artists/ArtistCard';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import ErrorState from '../components/common/ErrorState';
