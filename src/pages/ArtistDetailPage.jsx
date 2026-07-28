@@ -7,6 +7,7 @@ import { getArtistById } from '../services/artistService';
 import { getAlbums, deleteAlbum } from '../services/albumService';
 import { isLoggedIn } from '../utils/auth';
 import AlbumCard from '../components/albums/AlbumCard';
+import EditAlbumModal from '../components/albums/EditAlbumModal';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import ErrorState from '../components/common/ErrorState';
 import EmptyState from '../components/common/EmptyState';
@@ -37,6 +38,10 @@ const ArtistDetailPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  // Estado para el modal de edición de álbum
+  const [editingAlbum, setEditingAlbum] = useState(null);
+  const [openEditAlbum, setOpenEditAlbum] = useState(false);
+
   const fetchData = async () => {
     setLoading(true);
     setError(null);
@@ -60,10 +65,10 @@ const ArtistDetailPage = () => {
   };
 
   useEffect(() => {
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  fetchData();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-}, [id]);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
 
   const handleDeleteAlbum = async (albumId) => {
     if (window.confirm("¿Estás seguro de eliminar este álbum?")) {
@@ -75,6 +80,15 @@ const ArtistDetailPage = () => {
         alert("Ocurrió un error al intentar eliminar el álbum.");
       }
     }
+  };
+
+  const handleEditAlbumClick = (album) => {
+    setEditingAlbum(album);
+    setOpenEditAlbum(true);
+  };
+
+  const handleAlbumUpdated = (updatedAlbum) => {
+    setAlbums((prev) => prev.map((alb) => (alb.id === updatedAlbum.id ? updatedAlbum : alb)));
   };
 
   if (loading) {
@@ -98,11 +112,11 @@ const ArtistDetailPage = () => {
         <Box className="artist-detail-hero-overlay">
           <Container maxWidth="lg">
             <Button
-            startIcon={<BackIcon />}
-            onClick={() => navigate('/')}
-            className="artist-detail-back-btn"
+              startIcon={<BackIcon />}
+              onClick={() => navigate('/')}
+              className="artist-detail-back-btn"
             >
-            Volver al inicio
+              Volver al inicio
             </Button>
 
             <Box className="artist-detail-info">
@@ -133,14 +147,14 @@ const ArtistDetailPage = () => {
 
       <Container maxWidth="lg" className="artist-detail-content">
         {artist.bio && (
-        <Box className="artist-detail-bio-section">
+          <Box className="artist-detail-bio-section">
             <Typography variant="h6" className="artist-detail-bio-title">
-            Sobre el artista
+              Sobre el artista
             </Typography>
             <Typography variant="body1" className="artist-detail-bio">
-            {artist.bio}
+              {artist.bio}
             </Typography>
-        </Box>
+          </Box>
         )}
 
         <Box className="artist-detail-albums-header">
@@ -166,12 +180,30 @@ const ArtistDetailPage = () => {
           <Grid container spacing={3}>
             {albums.map((album) => (
               <Grid item xs={12} sm={6} md={4} key={album.id}>
-                <AlbumCard album={album} canEdit={canEdit} onDelete={handleDeleteAlbum} />
+                <AlbumCard
+                  album={album}
+                  canEdit={canEdit}
+                  onEdit={handleEditAlbumClick}
+                  onDelete={handleDeleteAlbum}
+                />
               </Grid>
             ))}
           </Grid>
         )}
       </Container>
+
+      {/* Modal de edición de álbum */}
+      {canEdit && (
+        <EditAlbumModal
+          open={openEditAlbum}
+          onClose={() => {
+            setOpenEditAlbum(false);
+            setEditingAlbum(null);
+          }}
+          album={editingAlbum}
+          onSuccess={handleAlbumUpdated}
+        />
+      )}
     </Box>
   );
 };
